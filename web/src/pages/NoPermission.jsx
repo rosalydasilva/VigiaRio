@@ -1,0 +1,1 @@
+import {Link} from 'react-router-dom';export default function NoPermission(){return <div className="empty-state"><h2>Sin permiso</h2><p>Tu rol no tiene acceso a esta sección.</p><Link to="/">Volver al inicio</Link></div>}

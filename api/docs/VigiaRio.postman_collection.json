@@ -1,0 +1,154 @@
+{
+  "info": {
+    "name": "VigíaRío API",
+    "_postman_id": "4b8b1d5a-2c18-4d73-9e9f-202612020001",
+    "description": "Colección básica de pruebas para VigíaRío Iquitos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": "PEGA_AQUI_EL_JWT"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Sectores públicos (mapa)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/public/sectores"
+      }
+    },
+    {
+      "name": "Alertas públicas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/public/alertas"
+      }
+    },
+    {
+      "name": "Login administrador",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@vigiario.pe\",\n  \"password\": \"Admin123!\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Perfil",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/perfil"
+      }
+    },
+    {
+      "name": "Sectores",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/sectores"
+      }
+    },
+    {
+      "name": "Alertas activas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/alertas?activa=true"
+      }
+    },
+    {
+      "name": "Registrar lectura",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rio\": \"Amazonas\",\n  \"nivel_m\": 115.45\n}"
+        },
+        "url": "{{baseUrl}}/lecturas"
+      }
+    },
+    {
+      "name": "Estadísticas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/estadisticas"
+      }
+    },
+    {
+      "name": "Reportes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/reportes?page=1&limit=20"
+      }
+    }
+  ]
+}
